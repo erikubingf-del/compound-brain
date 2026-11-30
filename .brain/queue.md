@@ -15,3 +15,7 @@ Routines claim a row at start (Status → in_progress, Claimed By → routine na
 | 009 | Verify the plugin loads in a real routine/cloud session | pending | high | — | MUST pass before deleting `.claude/skills/`. Deleting first turns the weekly run into a silent no-op with no error |
 | 010 | Delete `.claude/skills/` once 009 passes | blocked-by-009 | medium | — | Separate commit. Superseded by `plugins/compound-brain/skills/` |
 | 011 | Keep the Bash allowlist narrow | pending | high | — | The Write/Edit denies do not cover shell writes; the boundary holds only because Bash is limited to git/ls/mkdir. Re-check before adding any Bash rule |
+| 012 | Weekly LLM digest (2026-11-30) | done | high | weekly-digest | Digest at knowledge/research/2026-11-30-llm-architecture-digest.md; 15 finds, weeks 32–37 + late Nov 2026 |
+| 013 | Run /skill-doctor on brain plugin | pending | medium | — | Shows per-skill context cost; prerequisite for queue 002 CLAUDE.md audit and queue 010 prune |
+| 014 | Set ANTHROPIC_DEFAULT_MODEL in cron session config | pending | low | — | Pins model for scheduled sessions; prevents drift as new defaults ship — NEEDS APPROVAL (env config) |
+| 015 | Test Restricted Mode as planning-phase primitive | pending | medium | — | Run read/plan phase of a manual session in Restricted Mode; validate it reduces permission prompts without blocking needed reads |
