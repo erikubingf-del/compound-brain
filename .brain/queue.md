@@ -15,3 +15,7 @@ Routines claim a row at start (Status → in_progress, Claimed By → routine na
 | 009 | Verify the plugin loads in a real routine/cloud session | pending | high | — | MUST pass before deleting `.claude/skills/`. Deleting first turns the weekly run into a silent no-op with no error |
 | 010 | Delete `.claude/skills/` once 009 passes | blocked-by-009 | medium | — | Separate commit. Superseded by `plugins/compound-brain/skills/` |
 | 011 | Keep the Bash allowlist narrow | pending | high | — | The Write/Edit denies do not cover shell writes; the boundary holds only because Bash is limited to git/ls/mkdir. Re-check before adding any Bash rule |
+| 012 | Run /skill-doctor to audit compound-brain skill context cost | pending | high | — | Every skill adds to context on every turn; run before adding more. Requires attended session. Prerequisite: queue 009 (plugin loads in cloud) |
+| 013 | Set promptCacheTtl and subagentPromptCacheTtl in project settings | pending | medium | — | NEEDS APPROVAL — settings file change. Pair with /usage Loops breakdown (queue 015) to validate |
+| 014 | Check stored prompts and skills for `ultraplan` references | pending | medium | — | /ultraplan removed in w32; any reference silently no-ops. SAFE if changes are .brain/** only |
+| 015 | Run /usage after next digest to establish baseline token cost per run | pending | low | — | Read-only. First native visibility into scheduled routine cost (Loops breakdown, w35) |
