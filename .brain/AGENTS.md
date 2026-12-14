@@ -31,3 +31,12 @@ Append-only log. Each scheduled routine adds 1–3 lines after its run. Read thi
 - **Omit `version` from plugin.json and the marketplace entry.** Version resolves plugin.json → marketplace entry → git commit SHA, and is the update cache key, so omitting it makes every push a release. Setting it pins consumers and makes `/plugin update` a permanent no-op.
 - **A run that can edit its own instructions is not constrained by them.** `settings.json` had `Write/Edit(.claude/skills/**)` in `allow` for several hours, which let an unattended run rewrite the SAFE definition that bounds it. Now denied. Use `ask` (not `deny`) for `plugins/**` — attended sessions can approve a promotion, unattended runs have nobody to answer and fail closed.
 - **The deny rules only bind the Write/Edit tools, not shell writes.** Applying proposal-003 required a Bash heredoc precisely because `Edit(.claude/settings.json)` is denied — the deny did not stop a shell write. The boundary holds against unattended runs *only because the Bash allowlist is narrow* (git, ls, `mkdir -p .brain`). If that allowlist is ever widened to include `cat`, `tee`, `python3`, `sed -i`, or a bare `Bash(*)`, every Write/Edit deny in this file becomes bypassable in one step. Treat the Bash allowlist as part of the trust boundary, not as convenience.
+
+---
+
+## 2026-12-14 — Weekly LLM Architecture Digest (w30–w37 gap + community)
+
+- **`/skill-doctor` (official, w36) shows per-skill context cost and usage frequency.** Run it before any skill audit or CLAUDE.md trim — it gives empirical data, not guesses. Queue item 012 added.
+- **`claude plugin eval` (official, w37) enables test-driven plugin development.** `eval init` auto-drafts test cases; running them in `--restricted` mode is the cleanest path to unblocking queue-009 (verify plugin loads in cloud sessions). Queue item 013 added.
+- **WSL2 trap: `Stop`/`SessionEnd` hooks fire once per subagent, not once per top-level session.** If any routine meters or counts SessionEnd events, it may over-count. ISSUE: check brain hooks for SessionEnd event counting before WSL2 usage.
+- **Typed event prefixes for AGENTS.md:** Future entries should use `ISSUE:`, `ATTEMPT:`, `FIX:`, or `DECISION:` as a leading prefix when the entry type is clear. This follows PROJECTMEM's insight that typed events are vastly faster to project/query than free-text logs. The pattern costs nothing to adopt.

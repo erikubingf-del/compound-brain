@@ -15,3 +15,8 @@ Routines claim a row at start (Status → in_progress, Claimed By → routine na
 | 009 | Verify the plugin loads in a real routine/cloud session | pending | high | — | MUST pass before deleting `.claude/skills/`. Deleting first turns the weekly run into a silent no-op with no error |
 | 010 | Delete `.claude/skills/` once 009 passes | blocked-by-009 | medium | — | Separate commit. Superseded by `plugins/compound-brain/skills/` |
 | 011 | Keep the Bash allowlist narrow | pending | high | — | The Write/Edit denies do not cover shell writes; the boundary holds only because Bash is limited to git/ls/mkdir. Re-check before adding any Bash rule |
+| 012 | Run /skill-doctor on compound-brain plugin skills | pending | medium | — | Empirical context-cost per skill; run before queue-002 CLAUDE.md audit |
+| 013 | Run `claude plugin eval init` on compound-brain plugin | pending | medium | — | Auto-drafts test cases; interactive session required; unblocks queue-014 |
+| 014 | Use plugin eval results to unblock queue-009 | blocked-by-013 | high | — | Plugin verified in cloud session via eval, then delete .claude/skills/ (queue-010) |
+| 015 | Set maxEffortLevel for cron routine sessions | pending | low | — | Caps effort on unattended runs; needs settings approval |
+| 016 | Weekly digest 2026-12-14 | done | high | weekly-digest | w30–w37 official + community research; digest in knowledge/research/ |
