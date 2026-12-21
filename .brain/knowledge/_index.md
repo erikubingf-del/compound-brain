@@ -25,6 +25,7 @@ _Last updated: 2026-08-04_
 ## Daily Notes
 - Stored in `daily/YYYY-MM-DD.md`
 - Weekly LLM architecture digests: `research/YYYY-MM-DD-llm-architecture-digest.md` — tracked in git, unlike `daily/` (routine: `../routines/weekly-digest-prompt.md`)
+- Agent memory layers + review-pass checklist: `resources/agent-memory-layers.md` (from Anthropic memory research post, 2026-11-06)
 
 ## Weekly Reviews
 - Stored in `weekly/YYYY-MM-DD.md`
