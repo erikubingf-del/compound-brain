@@ -39,3 +39,12 @@ Append-only log. Each scheduled routine adds 1–3 lines after its run. Read thi
 - **Gap recovery worked:** digests in `knowledge/research/` survived a ~4.5-month gap, so the dedup rule had data. The official whats-new index lagged the changelog (index stopped at w37; changelog reached v2.1.353), so check both for recency.
 - **A SKIP can be overturned by a better source.** "Dreaming" was SKIP/invalidated in August because only a blog claimed it; Anthropic's own research post (2026-11-06) now documents it as a memory pattern. Downgrade-with-reason beats delete; re-check UNVERIFIED items when official sources change. It is a pattern, not a verified Claude Code command.
 - Lanes 1–3 returned no dated December results; do not report "trending" repos without dated sources. Official lane 4 carried the run.
+
+---
+
+## 2026-12-28 — Weekly LLM Architecture Digest
+
+- **Fetch the page before tagging it UNVERIFIED across runs:** the loops post flagged unfetched last week was readable this week and became a VERIFIED ADOPT. Carry-over [UNVERIFIED] items are cheap to resolve; do it early in the run.
+- **The changelog is the only official source for recent weeks** (whats-new still ends at w37). The changelog page is ~1.7M chars; the first 100K chars hold the newest releases, so one fetch is enough.
+- **Dedicated search lanes 1–3 stay empty for December;** a quiet week is a valid outcome. Don't pad with undated "trending" claims.
+- **Branch note:** this cloud session was constrained to a dev branch (`claude/...`) rather than `main`, so the push landed there; merge to default is an owner step.
